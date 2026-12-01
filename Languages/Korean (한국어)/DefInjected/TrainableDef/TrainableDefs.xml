@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AG_AreaGuard.label>구역 경비</AG_AreaGuard.label>
+  <AG_AreaGuard.description>허용 구역(제한이 없으면 거주 구역)에 적이 들어오면 다른 경비 동물과 함께 달려가 공격합니다. 구역 밖으로는 쫓아가지 않고, 크게 다치면 피신 구역으로 물러납니다. 다른 훈련처럼 조련사 없이 시간이 지나면 훈련이 잊혀져(몇 주 지속) 다시 훈련해야 합니다.</AG_AreaGuard.description>
+</LanguageData>

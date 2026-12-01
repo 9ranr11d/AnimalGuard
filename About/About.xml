@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Animal Area Guard</name>
+  <author>9ranr11d</author>
+  <packageId>9ranr11d.AnimalGuard</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Your tame animals guard their area.
+
+Adds a new trainable, "area guard" (requires Release/attack training first). Trained animals automatically and all together attack hostile pawns that enter their allowed area (or the home area if they have no restriction) - no colonist or drafting needed. They never chase outside the area, and retreat when badly hurt: to a map area named in the mod settings, or simply away from the enemy if there is none.
+
+Like other training, area guard decays without a handler: it lasts a few weeks, then the animal must be retrained.
+
+Untick the area guard box in the Animals tab to switch a single animal off. Pregnant animals and juveniles are skipped by default (mod settings).
+
+Safe to add or remove mid-game.</description>
+</ModMetaData>

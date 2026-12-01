@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../AnimalGuard-work/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

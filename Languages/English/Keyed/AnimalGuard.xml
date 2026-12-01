@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AG_SettingRetreatHealth>Retreat below health: {0}</AG_SettingRetreatHealth>
+  <AG_SettingRetreatArea>Retreat area name</AG_SettingRetreatArea>
+  <AG_SettingRetreatAreaTip>Name of a map area hurt guards withdraw to. If no such area exists they simply run away from the enemy.</AG_SettingRetreatAreaTip>
+  <AG_SettingExcludePregnant>Pregnant animals don't guard</AG_SettingExcludePregnant>
+  <AG_SettingExcludeJuveniles>Juvenile animals don't guard</AG_SettingExcludeJuveniles>
+</LanguageData>

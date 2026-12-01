@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AG_GuardAttack.reportString>경비 중: TargetA 공격.</AG_GuardAttack.reportString>
+  <AG_GuardRetreat.reportString>경비 중: 후퇴.</AG_GuardRetreat.reportString>
+</LanguageData>

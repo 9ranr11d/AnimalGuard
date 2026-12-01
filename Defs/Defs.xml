@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TrainableDef>
+    <defName>AG_AreaGuard</defName>
+    <label>area guard</label>
+    <description>The animal will rush out together with other guard animals to attack hostile pawns that enter its allowed area. It won't chase beyond the area, and retreats when badly hurt. Like other training, it decays without a handler: it lasts a few weeks, then must be retrained.</description>
+    <icon>UI/Icons/Trainables/AG_AreaGuard</icon>
+    <listPriority>700</listPriority>
+    <difficulty>100</difficulty>
+    <requiredTrainability>Intermediate</requiredTrainability>
+    <steps>3</steps>
+    <prerequisites>
+      <li>Release</li>
+    </prerequisites>
+    <defaultTrainable>true</defaultTrainable>
+    <tags>
+      <li>Combat</li>
+    </tags>
+  </TrainableDef>
+
+  <JobDef>
+    <defName>AG_GuardAttack</defName>
+    <driverClass>JobDriver_AttackMelee</driverClass>
+    <reportString>guarding: attacking TargetA.</reportString>
+    <neverFleeFromEnemies>true</neverFleeFromEnemies>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <casualInterruptible>false</casualInterruptible>
+    <collideWithPawns>true</collideWithPawns>
+    <tryStartFlying>true</tryStartFlying>
+    <overrideFlyChance>1</overrideFlyChance>
+  </JobDef>
+
+  <JobDef>
+    <defName>AG_GuardRetreat</defName>
+    <driverClass>JobDriver_Goto</driverClass>
+    <reportString>guarding: retreating.</reportString>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <ThinkTreeDef>
+    <defName>AG_AnimalGuard</defName>
+    <insertTag>Animal_PreMain</insertTag>
+    <insertPriority>100</insertPriority>
+    <thinkRoot Class="AnimalGuard.JobGiver_AnimalAreaGuard" />
+  </ThinkTreeDef>
+
+</Defs>

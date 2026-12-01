@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AG_SettingRetreatHealth>후퇴 체력 기준: {0}</AG_SettingRetreatHealth>
+  <AG_SettingRetreatArea>피신 구역 이름</AG_SettingRetreatArea>
+  <AG_SettingRetreatAreaTip>크게 다친 경비 동물이 물러날 구역 이름. 그런 구역이 없으면 적에게서 그냥 도망칩니다.</AG_SettingRetreatAreaTip>
+  <AG_SettingExcludePregnant>임신한 동물은 경비하지 않음</AG_SettingExcludePregnant>
+  <AG_SettingExcludeJuveniles>새끼는 경비하지 않음</AG_SettingExcludeJuveniles>
+</LanguageData>
