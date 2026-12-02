@@ -95,6 +95,14 @@ namespace AnimalGuard
             return a ?? pawn.Map.areaManager.Home;
         }
 
+        // 진행 중인 경비 공격의 대상이 아직 유효한지(구역 안·살아 있음·경비 자격). 아니면 MapComponent 가 바로 끊는다
+        public static bool GuardAttackStillValid(Pawn guard, Job job)
+        {
+            if (!IsActiveGuard(guard) || !(job.targetA.Thing is Pawn t)) return false;
+            Area area = TriggerArea(guard);
+            return area != null && IsValidThreat(guard, t, area);
+        }
+
         private static bool IsValidThreat(Pawn guard, Pawn t, Area area)
         {
             if (!t.Spawned || t.Dead || t.Downed) return false;
@@ -132,7 +140,9 @@ namespace AnimalGuard
 
             if (hurt) return MakeRetreatJob(pawn, nearest);
 
-            Job job = JobMaker.MakeJob(AG_DefOf.AG_GuardAttack, nearest, 120, true);
+            // checkOverrideOnExpire=false: 만료되면 끝내고 다시 판정한다. true 면 만료 때 더 높은 우선순위 일이 없으면 그대로 계속돼
+            // 구역 밖으로 달아난 적을 끝까지 쫓았다(2026-12-02 사용자: 제한 없음인데 거주 구역 밖 광란 동물을 죽이러 감)
+            Job job = JobMaker.MakeJob(AG_DefOf.AG_GuardAttack, nearest, 120, false);
             job.locomotionUrgency = LocomotionUrgency.Sprint;
             job.killIncappedTarget = false;
             return job;
@@ -207,6 +217,13 @@ namespace AnimalGuard
                     JobDef cur = curJob?.def;
                     if (cur != null && !cur.playerInterruptible) { if (cur != AG_DefOf.AG_GuardAttack && cur != JobDefOf.AttackMelee) continue; }
                     if (cur == AG_DefOf.AG_GuardRetreat || cur == JobDefOf.Flee) continue;
+                    // 대상이 구역 밖으로 나갔으면(또는 쓰러짐·경비 해제) 1초 안에 추격을 끊는다. 다른 적이 구역 안에 있으면 바로 아래에서 새로 잡는다
+                    if (cur == AG_DefOf.AG_GuardAttack && !GuardUtility.GuardAttackStillValid(p, curJob))
+                    {
+                        p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                        cur = p.CurJob?.def;
+                        if (cur == AG_DefOf.AG_GuardAttack) continue;
+                    }
                     if (cur == AG_DefOf.AG_GuardAttack || cur == JobDefOf.AttackMelee)
                     {
                         if (p.health.summaryHealth.SummaryHealthPercent >= AnimalGuardMod.Settings.retreatHealthPct) continue;
