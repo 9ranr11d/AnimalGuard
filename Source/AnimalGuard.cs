@@ -91,8 +91,12 @@ namespace AnimalGuard
 
         public static Area TriggerArea(Pawn pawn)
         {
-            Area a = pawn.playerSettings?.EffectiveAreaRestrictionInPawnCurrentMap;
-            return a ?? pawn.Map.areaManager.Home;
+            // 원래 설정값(AreaRestrictionInPawnCurrentMap)으로 판단한다. Effective 게터는 Area Exclusion 같은 모드가
+            // "제한 없음 − 제외 구역" 합성 구역(= 맵 거의 전체)으로 바꿔 끼워서, 제한 없음인데 맵 전체를 경비하게 됐다
+            // (2026-12-03 사용자: 제한 없음 트럼보가 거주 구역 밖 회색곰에게 달려감)
+            Pawn_PlayerSettings ps = pawn.playerSettings;
+            if (ps == null || ps.AreaRestrictionInPawnCurrentMap == null) return pawn.Map.areaManager.Home;
+            return ps.EffectiveAreaRestrictionInPawnCurrentMap ?? ps.AreaRestrictionInPawnCurrentMap;
         }
 
         // 진행 중인 경비 공격의 대상이 아직 유효한지(구역 안·살아 있음·경비 자격). 아니면 MapComponent 가 바로 끊는다
